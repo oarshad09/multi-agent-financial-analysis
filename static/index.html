@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Analysis Multi-Agent AI</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Marked.js for rendering markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <h1>Multi-Agent Financial Analysis</h1>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Form Section -->
+            <section class="form-section glass-panel">
+                <h2>Configure Analysis Parameters</h2>
+                <form id="analysis-form">
+                    <div class="form-group">
+                        <label for="stock_selection">Stock Ticker</label>
+                        <input type="text" id="stock_selection" name="stock_selection" placeholder="e.g. AAPL, TSLA" required value="AAPL">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label for="initial_capital">Initial Capital ($)</label>
+                            <input type="number" id="initial_capital" name="initial_capital" placeholder="100000" value="100000" required>
+                        </div>
+                        <div class="form-group half-width">
+                            <label for="risk_tolerance">Risk Tolerance</label>
+                            <select id="risk_tolerance" name="risk_tolerance">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trading_strategy_preference">Trading Strategy Preference</label>
+                        <select id="trading_strategy_preference" name="trading_strategy_preference">
+                            <option value="Day Trading" selected>Day Trading</option>
+                            <option value="Swing Trading">Swing Trading</option>
+                            <option value="Long Term Investing">Long Term Investing</option>
+                            <option value="Options Trading">Options Trading</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group toggle-group">
+                        <label class="toggle-control">
+                            <input type="checkbox" id="news_impact_consideration" name="news_impact_consideration" checked>
+                            <span class="control"></span>
+                        </label>
+                        <span class="toggle-label">Consider News Impact</span>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="analyze-btn">
+                        <span class="btn-text">Run Multi-Agent Analysis</span>
+                        <div class="spinner hidden" id="loading-spinner"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Live Logs Section -->
+            <section class="logs-section glass-panel hidden" id="logs-container">
+                <div class="logs-header">
+                    <h2>Live Agent Activity</h2>
+                    <div class="pulse-indicator"></div>
+                </div>
+                <div class="terminal-body" id="log-content">
+                    <!-- Logs stream here -->
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section glass-panel hidden" id="results-container">
+                <div class="results-header">
+                    <h2>Analysis Report</h2>
+                    <span class="status-badge success">Completed</span>
+                </div>
+                <div class="markdown-body" id="report-content">
+                    <!-- Markdown content will be rendered here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
